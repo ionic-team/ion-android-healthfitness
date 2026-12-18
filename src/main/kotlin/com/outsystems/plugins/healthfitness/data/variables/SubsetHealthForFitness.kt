@@ -1,5 +1,6 @@
 package com.outsystems.plugins.healthfitness.data.variables
 
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.SpeedRecord
 import androidx.health.connect.client.records.StepsRecord
@@ -82,6 +83,45 @@ object SubsetHealthForFitness {
         { position, recordItem, getValue, includeDataPoint ->
             //We need to get the calories value of each total calories record
             val record = recordItem as TotalCaloriesBurnedRecord
+            processHealthAdvancedQueryResponseBlock(
+                position = position,
+                includeDataPoint = includeDataPoint,
+                record = record,
+                startDate = record.startTime,
+                endDate = record.endTime,
+                getValue = getValue
+            )
+        }
+    )
+
+    val activeCaloriesBurnedRecord = HealthVariable(
+        ActiveCaloriesBurnedRecord::class,
+        mapOf(
+            HealthEnumOperationType.RAW to null,
+            HealthEnumOperationType.AVERAGE to null,
+            HealthEnumOperationType.SUM to ActiveCaloriesBurnedRecord.ACTIVE_CALORIES_TOTAL,
+            HealthEnumOperationType.MAX to null,
+            HealthEnumOperationType.MIN to null,
+        ),
+        getValue = {
+            if (it is ActiveCaloriesBurnedRecord) {
+                //Executed in the rest of the cases
+                ValueRecordResult(
+                    listOf(it.energy.inKilocalories.toFloat()),
+                    it.metadata.toHealthRecordMetadata(),
+                    it.startTime.toLocalDateTime(),
+                    it.endTime.toLocalDateTime()
+                )
+            } else if (it is Energy) {
+                //Executed when is SUM
+                ValueRecordResult(listOf(it.inKilocalories.toFloat()), null)
+            } else {
+                throw Exception("Error while reading ActiveCaloriesBurnedRecord in getValue call")
+            }
+        },
+        { position, recordItem, getValue, includeDataPoint ->
+            //We need to get the calories value of each active calories record
+            val record = recordItem as ActiveCaloriesBurnedRecord
             processHealthAdvancedQueryResponseBlock(
                 position = position,
                 includeDataPoint = includeDataPoint,
