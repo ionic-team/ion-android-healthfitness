@@ -19,6 +19,7 @@ import androidx.health.connect.client.records.OxygenSaturationRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.SpeedRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.records.metadata.Metadata
@@ -436,6 +437,7 @@ class HealthConnectDataManager(
             HealthEnumAccessType.WRITE.name -> {
                 result.add(HealthPermission.getWritePermission(StepsRecord::class))
                 result.add(HealthPermission.getWritePermission(TotalCaloriesBurnedRecord::class))
+                result.add(HealthPermission.getWritePermission(ActiveCaloriesBurnedRecord::class))
                 result.add(HealthPermission.getWritePermission(DistanceRecord::class))
                 result.add(HealthPermission.getWritePermission(SpeedRecord::class))
             }
@@ -443,7 +445,9 @@ class HealthConnectDataManager(
                 result.add(HealthPermission.getReadPermission(StepsRecord::class))
                 result.add(HealthPermission.getWritePermission(StepsRecord::class))
                 result.add(HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class))
+                result.add(HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class))
                 result.add(HealthPermission.getWritePermission(TotalCaloriesBurnedRecord::class))
+                result.add(HealthPermission.getWritePermission(ActiveCaloriesBurnedRecord::class))
                 result.add(HealthPermission.getReadPermission(DistanceRecord::class))
                 result.add(HealthPermission.getWritePermission(DistanceRecord::class))
                 result.add(HealthPermission.getReadPermission(SpeedRecord::class))
@@ -452,6 +456,7 @@ class HealthConnectDataManager(
             else -> {
                 result.add(HealthPermission.getReadPermission(StepsRecord::class))
                 result.add(HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class))
+                result.add(HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class))
                 result.add(HealthPermission.getReadPermission(DistanceRecord::class))
                 result.add(HealthPermission.getReadPermission(SpeedRecord::class))
             }
