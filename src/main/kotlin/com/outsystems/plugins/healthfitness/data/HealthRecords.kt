@@ -15,6 +15,7 @@ import androidx.health.connect.client.records.Record
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.SpeedRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.WeightRecord
 import androidx.health.connect.client.records.metadata.Metadata
@@ -61,6 +62,7 @@ enum class HealthRecord(val record: KClass<out Record>) {
     SLEEP(SleepSessionRecord::class),
     WALKING_SPEED(SpeedRecord::class),
     CALORIES_BURNED(TotalCaloriesBurnedRecord::class),
+    ACTIVE_CALORIES_BURNED(ActiveCaloriesBurnedRecord::class),
     STEPS(StepsRecord::class),
     WEIGHT(WeightRecord::class),
     OXYGEN_SATURATION(OxygenSaturationRecord::class),
@@ -95,6 +97,7 @@ enum class HealthRecord(val record: KClass<out Record>) {
             }
             WALKING_SPEED -> listOf((recordInstance as SpeedRecord).samples.first().speed.inMetersPerSecond.toFloat())
             CALORIES_BURNED -> listOf((recordInstance as TotalCaloriesBurnedRecord).energy.inKilocalories.toFloat())
+            ACTIVE_CALORIES_BURNED -> listOf((recordInstance as ActiveCaloriesBurnedRecord).energy.inKilocalories.toFloat())
             STEPS -> listOf((recordInstance as StepsRecord).count.toFloat())
             WEIGHT -> listOf((recordInstance as WeightRecord).weight.inKilograms.toFloat())
             OXYGEN_SATURATION -> listOf((recordInstance as OxygenSaturationRecord).percentage.value.toFloat())
@@ -211,6 +214,9 @@ object HealthRecordsObject {
             },
             HealthRecord.CALORIES_BURNED.name to lazy {
                 SubsetHealthForFitness.caloriesBurnedRecord
+            },
+            HealthRecord.ACTIVE_CALORIES_BURNED.name to lazy {
+                SubsetHealthForFitness.activeCaloriesBurnedRecord
             },
             HealthRecord.SLEEP.name to lazy {
                 SubsetHealthForHealth.sleepVariable

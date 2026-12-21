@@ -8,6 +8,10 @@ The changes documented here do not include those from the original repository.
 
 ## [Unreleased]
 
+## [1.1.0]
+
+- Feature: Add `ACTIVE_CALORIES_BURNED` variable, backed by Health Connect's `ActiveCaloriesBurnedRecord` (excludes basal metabolic rate, unlike `CALORIES_BURNED`, which maps to `TotalCaloriesBurnedRecord`).
+
 ## [1.0.3]
 
 - Fix: Add proguard rules to fix builds with R8 on.
